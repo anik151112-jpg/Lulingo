@@ -1,0 +1,244 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5546d8">
+<title>Lulingo | Learn, Play & Plan</title>
+<style>
+:root{--primary:#5546d8;--dark:#25234a;--bg:#f5f6ff;--card:#fff;--muted:#6d7088;--green:#16865b;--border:#e7e8f2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--dark);font-family:Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,#5546d8,#8874f4);color:white;padding:22px max(18px,calc((100% - 1080px)/2));}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:45px;height:45px;border-radius:14px;background:#ffffff2b;display:grid;place-items:center;font-size:25px}
+header h1{margin:0;font-size:27px;letter-spacing:1px}header p{margin:5px 0 0;color:#eeeaff;font-size:14px}
+nav{display:flex;gap:8px;flex-wrap:wrap;max-width:1080px;margin:16px auto 0}
+nav button{width:auto;margin:0;background:#ffffff20;border:1px solid #ffffff45;padding:10px 14px;border-radius:20px;color:white;font-weight:bold}
+nav button.active,nav button:hover{background:white;color:var(--primary)}
+main{max-width:1080px;margin:22px auto;padding:0 16px 40px}.page{display:none}.page.active{display:block}
+h2{font-size:23px;margin:0 0 7px}.sub{color:var(--muted);margin:0 0 18px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:17px;padding:18px;box-shadow:0 5px 18px #25234a09;margin-bottom:15px}
+.stat{font-size:28px;font-weight:800;color:var(--primary);margin:7px 0}.muted{color:var(--muted);font-size:13px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d9daea;border-radius:10px;background:white;font:inherit;margin:6px 0 12px;color:var(--dark)}
+label{font-size:13px;font-weight:bold;display:block;margin-top:5px}
+button,.btn{background:var(--primary);color:white;border:0;border-radius:10px;padding:11px 15px;font-weight:bold;cursor:pointer;font-size:14px}
+button.secondary{background:#efedff;color:var(--primary)}button.green{background:var(--green)}button.danger{background:#fff0f0;color:#b33a3a}
+button:disabled{opacity:.45;cursor:not-allowed}
+.result{background:#f1efff;padding:13px;border-radius:11px;margin-top:12px;line-height:1.6;min-height:42px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.list-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--border)}
+.list-item:last-child{border-bottom:0}.list-item small{display:block;color:var(--muted);margin-top:4px}
+.progress{height:10px;background:#e9e8f5;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:#20a477;width:0%}
+.word{font-size:24px;font-weight:bold;color:var(--primary)}.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.choices button{background:#efedff;color:var(--dark);text-align:left}.choices button:hover{outline:2px solid var(--primary)}
+.task{display:flex;gap:9px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}.task input{width:auto;margin:0}.task.done span{text-decoration:line-through;color:#888}
+.notice{font-size:13px;color:var(--muted);line-height:1.5}.pill{display:inline-block;background:#eeecff;color:var(--primary);padding:5px 9px;border-radius:20px;font-size:12px;font-weight:bold}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+@media(max-width:520px){header h1{font-size:23px}.choices{grid-template-columns:1fr}nav button{font-size:12px;padding:9px 11px}.card{padding:15px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">🦉</div><div><h1>LULINGO</h1><p>Learn English • Play • Plan • Progress</p></div></div>
+  <nav>
+    <button class="active" data-page="home">🏠 Home</button>
+    <button data-page="learn">📚 Learn English</button>
+    <button data-page="planner">🗓️ Study Planner</button>
+    <button data-page="timetable">⏰ Timetable</button>
+    <button data-page="progressPage">🏆 My Progress</button>
+  </nav>
+</header>
+<main>
+<section id="home" class="page active">
+  <div class="card">
+    <span class="pill">YOUR STUDY COMPANION</span>
+    <h2 style="margin-top:12px">Welcome to Lulingo! 👋</h2>
+    <p class="sub">Small steps every day can make learning easier. Practise English and make a realistic study plan.</p>
+    <div class="row">
+      <div><div class="muted">XP earned</div><div class="stat" id="homeXP">0</div></div>
+      <div><div class="muted">Words learned</div><div class="stat" id="homeWords">0</div></div>
+      <div><div class="muted">Tasks completed</div><div class="stat" id="homeTasks">0</div></div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>📖 Learn a word</h3><p class="muted">Understand English words with Hindi meanings and easy examples.</p><button onclick="showPage('learn')">Start learning</button></div>
+    <div class="card"><h3>🎮 Play a quiz</h3><p class="muted">Test your vocabulary and earn XP for correct answers.</p><button onclick="showPage('learn');newQuestion()">Play quiz</button></div>
+    <div class="card"><h3>🎯 Plan your exam</h3><p class="muted">Enter your exam date and chapters to create a study target.</p><button onclick="showPage('planner')">Make my plan</button></div>
+    <div class="card"><h3>⏰ Organise your day</h3><p class="muted">Create a timetable that fits your daily routine.</p><button onclick="showPage('timetable')">Create timetable</button></div>
+  </div>
+</section>
+
+<section id="learn" class="page">
+  <h2>English Learning Zone 📚</h2><p class="sub">Search a word, read its simple meaning, then practise with a quiz.</p>
+  <div class="card">
+    <h3>English to Hindi Dictionary</h3>
+    <label for="wordInput">Enter an English word</label>
+    <div class="row"><input id="wordInput" placeholder="Example: courage" style="margin-bottom:8px"><button onclick="lookupWord()" style="flex:0 0 auto">Search</button></div>
+    <div class="result" id="wordResult" aria-live="polite">Your word meaning will appear here.</div>
+    <p class="notice">This school-project version includes a starter word list. You can add more words in the JavaScript dictionary.</p>
+  </div>
+  <div class="card">
+    <div class="row"><div><h3>Vocabulary Challenge 🎮</h3><p class="muted">Choose the correct Hindi meaning.</p></div><span class="pill" id="quizCount">Question 1</span></div>
+    <div class="word" id="quizWord">Courage</div>
+    <div class="choices" id="choices"></div>
+    <div class="result" id="quizFeedback">Select an answer to begin.</div>
+    <button class="secondary" onclick="newQuestion()" style="margin-top:12px">Next question ↻</button>
+  </div>
+</section>
+
+<section id="planner" class="page">
+  <h2>Smart Study Planner 🗓️</h2><p class="sub">Make a balanced plan from your exam date and unfinished chapters.</p>
+  <div class="card">
+    <label for="examDate">Examination date</label><input type="date" id="examDate">
+    <label for="availableHours">Realistic study hours per day (outside school/tuition)</label><input type="number" id="availableHours" min="1" max="12" value="3">
+    <p class="notice">Add each subject and the number of chapters still to study.</p>
+    <div id="subjectInputs">
+      <div class="row subject-row"><input placeholder="Subject (e.g. Mathematics)" class="subjectName"><input type="number" min="0" placeholder="Chapters left" class="chapterCount"></div>
+      <div class="row subject-row"><input placeholder="Subject (e.g. Science)" class="subjectName"><input type="number" min="0" placeholder="Chapters left" class="chapterCount"></div>
+    </div>
+    <button class="secondary" onclick="addSubjectRow()">+ Add another subject</button>
+    <button onclick="generatePlan()" style="margin-top:10px">Generate my study plan</button>
+    <div id="planResult" class="result">Your personalised plan will appear here.</div>
+  </div>
+  <div class="card"><h3>My chapter checklist</h3><p class="muted">Add chapters and tick them off as you finish.</p>
+    <div class="row"><input id="chapterTask" placeholder="Chapter or topic name"><button onclick="addChapterTask()" style="flex:0 0 auto">Add</button></div>
+    <div id="chapterTasks"></div>
+  </div>
+</section>
+
+<section id="timetable" class="page">
+  <h2>My Daily Timetable ⏰</h2><p class="sub">Create a routine that includes study, school, rest and activities.</p>
+  <div class="card">
+    <label for="routineTime">Time</label><input id="routineTime" placeholder="e.g. 4:00 PM - 5:00 PM">
+    <label for="routineActivity">Activity / subject</label><input id="routineActivity" placeholder="e.g. Mathematics practice">
+    <button onclick="addRoutine()">Add timetable entry</button>
+    <div id="routineList"><p class="notice">No timetable entries yet. Add your first activity above.</p></div>
+  </div>
+  <p class="notice">Tip: Add your fixed school and tuition hours first. Keep short breaks between focused study sessions and allow enough time for sleep.</p>
+</section>
+
+<section id="progressPage" class="page">
+  <h2>My Progress 🏆</h2><p class="sub">Notice your improvement. Progress matters more than perfection.</p>
+  <div class="grid">
+    <div class="card"><div class="muted">Experience points</div><div class="stat" id="progressXP">0 XP</div></div>
+    <div class="card"><div class="muted">Words learned</div><div class="stat" id="progressWords">0</div></div>
+    <div class="card"><div class="muted">Study tasks completed</div><div class="stat" id="progressTasks">0</div></div>
+  </div>
+  <div class="card"><h3>Daily learning encouragement</h3><p id="encouragement">You can improve with regular practice. Start with one small task today!</p><button class="secondary" onclick="showPage('home')">Back to home</button></div>
+  <div class="card"><h3>Project information</h3><p><b>Project:</b> Lulingo – English Learning and Smart Study Planner</p><p><b>Purpose:</b> To support students who need help understanding English and organising exam preparation.</p><p><b>Technologies:</b> HTML, CSS and JavaScript.</p></div>
+  <button class="danger" onclick="resetProgress()">Reset all saved project data</button>
+</section>
+</main>
+<footer>LULINGO • Learn at your pace. Improve every day.</footer>
+
+<script>
+const dictionary = {
+  courage:{hi:"साहस",meaning:"Being brave when something is difficult.",example:"She showed courage during the competition."},
+  honest:{hi:"ईमानदार",meaning:"A person who tells the truth.",example:"An honest person does not cheat."},
+  determination:{hi:"दृढ़ संकल्प",meaning:"Continuing to work towards a goal without giving up.",example:"Determination helps us reach our goals."},
+  knowledge:{hi:"ज्ञान",meaning:"Information and understanding about something.",example:"Books give us knowledge."},
+  success:{hi:"सफलता",meaning:"Achieving something you worked for.",example:"Hard work can help us achieve success."},
+  confidence:{hi:"आत्मविश्वास",meaning:"Belief in your own ability.",example:"Practise to build confidence."},
+  empathy:{hi:"सहानुभूति",meaning:"Understanding how another person may feel.",example:"Empathy helps us care for others."},
+  concern:{hi:"चिंता",meaning:"A feeling of worry or care about something.",example:"Her parents showed concern for her studies."},
+  admire:{hi:"प्रशंसा करना",meaning:"To respect or appreciate someone or something.",example:"I admire my teacher."},
+  beautiful:{hi:"सुंदर",meaning:"Pleasant to look at.",example:"The garden is beautiful."},
+  intelligent:{hi:"बुद्धिमान",meaning:"Able to learn, understand and solve problems.",example:"An intelligent student asks questions."},
+  oppressive:{hi:"दमनकारी",meaning:"Unfairly harsh or controlling.",example:"People opposed the oppressive rule."},
+  uninterrupted:{hi:"बिना रुकावट",meaning:"Continuing without being stopped.",example:"I had one hour of uninterrupted study."},
+  fragmented:{hi:"टुकड़ों में बँटा हुआ",meaning:"Broken into separate pieces or parts.",example:"The old information was fragmented."},
+  essential:{hi:"आवश्यक",meaning:"Very important or needed.",example:"Water is essential for life."},
+  diverse:{hi:"विविध",meaning:"Including many different types.",example:"Our class has diverse interests."},
+  improve:{hi:"सुधारना",meaning:"To become better or make something better.",example:"Reading can improve vocabulary."},
+  achieve:{hi:"प्राप्त करना",meaning:"To succeed in doing or getting something.",example:"She worked hard to achieve her goal."},
+  reliable:{hi:"भरोसेमंद",meaning:"Able to be trusted.",example:"A reliable friend keeps promises."},
+  effort:{hi:"प्रयास",meaning:"An attempt to do something.",example:"Your effort is important."}
+};
+let state = JSON.parse(localStorage.getItem("lulingoData") || '{"xp":0,"learned":[],"tasks":[],"routines":[],"chapters":[]}');
+function save(){localStorage.setItem("lulingoData",JSON.stringify(state));updateStats();}
+function updateStats(){
+  document.getElementById("homeXP").textContent=state.xp;
+  document.getElementById("homeWords").textContent=state.learned.length;
+  document.getElementById("homeTasks").textContent=state.tasks.filter(t=>t.done).length;
+  document.getElementById("progressXP").textContent=state.xp+" XP";
+  document.getElementById("progressWords").textContent=state.learned.length;
+  document.getElementById("progressTasks").textContent=state.tasks.filter(t=>t.done).length;
+}
+function showPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+  if(id==="progressPage")updateStats();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function lookupWord(){
+  const word=document.getElementById("wordInput").value.trim().toLowerCase();
+  const result=document.getElementById("wordResult");
+  if(!word){result.textContent="Please enter a word first.";return;}
+  const item=dictionary[word];
+  if(!item){result.innerHTML="This starter dictionary does not contain that word yet. Try: courage, honest, success, empathy or improve.";return;}
+  result.innerHTML="<b>"+escapeHTML(word)+"</b><br><b>Hindi:</b> "+item.hi+"<br><b>Simple meaning:</b> "+item.meaning+"<br><b>Example:</b> "+item.example;
+  if(!state.learned.includes(word)){state.learned.push(word);state.xp+=5;save();}
+}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+let current=null,questionNumber=0,answered=false;
+function newQuestion(){
+  const keys=Object.keys(dictionary);current=keys[Math.floor(Math.random()*keys.length)];questionNumber++;answered=false;
+  document.getElementById("quizWord").textContent=current.charAt(0).toUpperCase()+current.slice(1);
+  document.getElementById("quizCount").textContent="Question "+questionNumber;
+  document.getElementById("quizFeedback").textContent="Choose the correct Hindi meaning.";
+  let options=[dictionary[current].hi];
+  while(options.length<4){let v=dictionary[keys[Math.floor(Math.random()*keys.length)]].hi;if(!options.includes(v))options.push(v);}
+  options.sort(()=>Math.random()-.5);
+  const box=document.getElementById("choices");box.innerHTML="";
+  options.forEach(option=>{let b=document.createElement("button");b.textContent=option;b.onclick=()=>answerQuiz(option);box.appendChild(b);});
+}
+function answerQuiz(choice){
+  if(answered)return;answered=true;
+  const correct=dictionary[current].hi;
+  if(choice===correct){state.xp+=10;save();document.getElementById("quizFeedback").textContent="Correct! 🎉 You earned 10 XP. "+dictionary[current].meaning;}
+  else document.getElementById("quizFeedback").textContent="Good try! Correct meaning: "+correct+". "+dictionary[current].meaning;
+  document.querySelectorAll("#choices button").forEach(b=>b.disabled=true);
+}
+function addSubjectRow(){
+  const div=document.createElement("div");div.className="row subject-row";
+  div.innerHTML='<input placeholder="Subject name" class="subjectName"><input type="number" min="0" placeholder="Chapters left" class="chapterCount">';
+  document.getElementById("subjectInputs").appendChild(div);
+}
+function generatePlan(){
+  const dateValue=document.getElementById("examDate").value;
+  const hours=Number(document.getElementById("availableHours").value);
+  const out=document.getElementById("planResult");
+  if(!dateValue||hours<=0){out.textContent="Please enter an exam date and valid study hours.";return;}
+  const today=new Date();today.setHours(0,0,0,0);
+  const exam=new Date(dateValue+"T00:00:00");
+  const days=Math.ceil((exam-today)/86400000);
+  if(days<0){out.textContent="The selected exam date has passed. Please choose a future date.";return;}
+  const rows=[...document.querySelectorAll(".subject-row")];
+  const subjects=rows.map(r=>({name:r.querySelector(".subjectName").value.trim(),chapters:Number(r.querySelector(".chapterCount").value)})).filter(s=>s.name&&s.chapters>0);
+  if(!subjects.length){out.textContent="Add at least one subject with its remaining chapters.";return;}
+  if(days===0){out.textContent="Your exam is today. Review key notes calmly and make sure you have your required materials.";return;}
+  const revisionDays=Math.max(1,Math.ceil(days*.2));
+  const studyDays=Math.max(1,days-revisionDays);
+  const total=subjects.reduce((sum,s)=>sum+s.chapters,0);
+  let html="<b>"+days+" days remaining.</b><br>Total chapters: "+total+"<br>Daily available study time: "+hours+" hour(s).<br>Suggested chapter target: about "+(total/studyDays).toFixed(1)+" chapters per study day.<br><br><b>Subject targets:</b><ul>";
+  subjects.forEach(s=>html+="<li>"+escapeHTML(s.name)+": "+s.chapters+" chapters — about "+(s.chapters/studyDays).toFixed(1)+" per study day.</li>");
+  html+="</ul><b>Last "+revisionDays+" day(s):</b> reserve for revision, practice questions and correcting mistakes.<br><br><span class='notice'>This is a starting estimate. Give extra time to difficult chapters, and adjust it to your actual pace. Do not skip sleep or breaks.</span>";
+  out.innerHTML=html;
+}
+function renderRoutines(){
+  const box=document.getElementById("routineList");box.innerHTML="";
+  if(!state.routines.length){box.innerHTML='<p class="notice">No timetable entries yet. Add your first activity above.</p>';return;}
+  state.routines.forEach((r,i)=>{const div=document.createElement("div");div.className="list-item";const left=document.createElement("div");left.innerHTML="<b>"+escapeHTML(r.time)+"</b><small>"+escapeHTML(r.activity)+"</small>";const del=document.createElement("button");del.className="danger";del.textContent="Remove";del.onclick=()=>{state.routines.splice(i,1);save();renderRoutines();};div.append(left,del);box.appendChild(div);});
+}
+function addRoutine(){
+  const time=document.getElementById("routineTime").value.trim(),activity=document.getElementById("routineActivity").value.trim();
+  if(!time||!activity){alert("Please enter both time and activity.");return;}
+  state.routines.push({time,activity});save();renderRoutines();
+  document.getElementById("routineTime").value="";document.getElementById("routineActivity").value="";
+}
+function renderChapters(){
+  const box=document.getElementById("chapterTasks");box.innerHTML="";
+  state.chapters.forEach((t,i)=>{const div=document.createElement("div");div.className="task"+(t.done?" done":"");const cb=document.createElement("input");cb.type="checkbox";cb.checked=t.done;cb.onchange=()=>{t.done=cb.checked;if(cb.checked)state.xp+=3;save();renderChapters();};const span=document.createElement("span");span.textContent=t.name;const del=document.createElement("button");del.className="danger";del.textContent="×";del.onclick=()=>{state.chapters.splice(i,1);save();renderChapters();};div.append(cb,span,del);box.appendChild(div);});
+}
+function addChapterTask(){
+  const input=document.getElementById("chapterTask"),name=input.value.trim();if(!name)return;
