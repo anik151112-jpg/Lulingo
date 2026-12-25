@@ -242,3 +242,27 @@ function renderChapters(){
 }
 function addChapterTask(){
   const input=document.getElementById("chapterTask"),name=input.value.trim();if(!name)return;
+  function addChapterTask(){
+  const input=document.getElementById("chapterTask"),name=input.value.trim();if(!name)return;
+      state.chapters.push({name,done:false});
+  input.value="";
+  save();
+  renderChapters();
+}
+
+function resetProgress(){
+  if(!confirm("Are you sure you want to reset all project data?"))return;
+  state={xp:0,learned:[],tasks:[],routines:[],chapters:[]};
+  save();
+  renderRoutines();
+  renderChapters();
+  document.getElementById("planResult").textContent="Your personalised plan will appear here.";
+}
+
+updateStats();
+renderRoutines();
+renderChapters();
+newQuestion();
+</script>
+</body>
+</html>
